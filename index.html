@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新易盛 (300502.SZ) - 光模块领军者</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #111827;
+            --bg-card: #1a2332;
+            --bg-hover: #243447;
+            --accent-primary: #00d4aa;
+            --accent-secondary: #00a884;
+            --accent-glow: rgba(0, 212, 170, 0.15);
+            --text-primary: #f0f4f8;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-color: #1e3a5f;
+            --red: #ef4444;
+            --green: #22c55e;
+            --gradient-accent: linear-gradient(135deg, #00d4aa 0%, #00a884 100%);
+            --gradient-card: linear-gradient(180deg, rgba(0,212,170,0.05) 0%, transparent 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 212, 170, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 168, 132, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 50% 10%, rgba(30, 58, 95, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 14, 23, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        .hero {
+            padding: 10rem 5% 6rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: var(--accent-glow);
+            border: 1px solid var(--accent-primary);
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 .highlight {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            text-align: left;
+        }
+
+        .hero-stat-value {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+        }
+
+        .hero-stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .stock-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stock-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-accent);
+        }
+
+        .stock-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .stock-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .stock-code {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .market-badge {
+            padding: 0.25rem 0.75rem;
+            background: var(--accent-glow);
+            border: 1px solid var(--accent-primary);
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+        }
+
+        .stock-price {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+        }
+
+        .stock-change {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(239, 68, 68, 0.1);
+            border-radius: 8px;
+            color: var(--red);
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+
+        .stock-meta {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .stock-meta-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stock-meta-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .stock-meta-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        section {
+            padding: 5rem 5%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header {
+            max-width: 1400px;
+            margin: 0 auto 3rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: var(--accent-glow);
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 3vw, 2.5rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            max-width: 600px;
+        }
+
+        .fin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .fin-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fin-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-accent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .fin-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-4px);
+        }
+
+        .fin-card:hover::after {
+            opacity: 1;
+        }
+
+        .fin-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .fin-card-title {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .fin-card-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-glow);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .fin-card-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .fin-card-change {
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .fin-card-change.positive {
+            color: var(--green);
+        }
+
+        .fin-card-change.negative {
+            color: var(--red);
+        }
+
+        .fin-card-note {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        .business-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .business-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .business-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-4px);
+        }
+
+        .business-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .business-card h3 .icon {
+            width: 36px;
+            height: 36px;
+            background: var(--accent-glow);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .business-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .business-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .business-tag {
+            padding: 0.3rem 0.8rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 100px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border-color);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) {
+            direction: rtl;
+        }
+
+        .timeline-item:nth-child(even) > * {
+            direction: ltr;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            border: 4px solid var(--bg-primary);
+            box-shadow: 0 0 0 2px var(--accent-primary);
+        }
+
+        .timeline-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+
+        .timeline-year {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .tech-showcase {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .tech-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .tech-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+
+        .tech-item:hover {
+            border-color: var(--accent-primary);
+        }
+
+        .tech-num {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--accent-primary);
+            opacity: 0.5;
+            line-height: 1;
+        }
+
+        .tech-info h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .tech-info p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .tech-visual {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 3rem;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .tech-metric {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: 16px;
+        }
+
+        .tech-metric-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--accent-primary);
+        }
+
+        .tech-metric-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        footer {
+            padding: 3rem 5%;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        footer a {
+            color: var(--accent-primary);
+            text-decoration: none;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @media (max-width: 1024px) {
+            .hero-grid,
+            .tech-showcase {
+                grid-template-columns: 1fr;
+            }
+            .timeline::before {
+                left: 20px;
+            }
+            .timeline-item {
+                grid-template-columns: 1fr;
+                padding-left: 50px;
+            }
+            .timeline-item:nth-child(even) {
+                direction: ltr;
+            }
+            .timeline-dot {
+                left: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero {
+                padding-top: 8rem;
+            }
+            .stock-meta {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .data-viz {
+            position: absolute;
+            right: -100px;
+            top: -100px;
+            width: 400px;
+            height: 400px;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .data-viz svg {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">EOPTOLINK</div>
+        <ul class="nav-links">
+            <li><a href="#overview">概览</a></li>
+            <li><a href="#finance">财务</a></li>
+            <li><a href="#business">业务</a></li>
+            <li><a href="#tech">技术</a></li>
+            <li><a href="#timeline">历程</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-grid">
+            <div>
+                <span class="hero-label">全球光互联解决方案领导者</span>
+                <h1>新易盛<br><span class="highlight">300502.SZ</span></h1>
+                <p class="hero-subtitle">
+                    成都新易盛通信技术股份有限公司，光模块领域的全球领军企业，
+                    为全球人工智能算力集群、云数据中心和电信网络提供高速光互联解决方案。
+                </p>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">800G+</div>
+                        <div class="hero-stat-label">量产能力</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">1.6T</div>
+                        <div class="hero-stat-label">首批量产</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">160</div>
+                        <div class="hero-stat-label">授权专利</div>
+                    </div>
+                </div>
+            </div>
+            <div class="stock-card">
+                <div class="stock-header">
+                    <div>
+                        <div class="stock-name">新易盛</div>
+                        <div class="stock-code">300502.SZ</div>
+                    </div>
+                    <span class="market-badge">创业板</span>
+                </div>
+                <div class="stock-price">¥556.00</div>
+                <div class="stock-change">
+                    <span>▼</span>
+                    <span>-2.25%</span>
+                </div>
+                <div class="stock-meta">
+                    <div class="stock-meta-item">
+                        <span class="stock-meta-label">总市值</span>
+                        <span class="stock-meta-value">约 5,527 亿元</span>
+                    </div>
+                    <div class="stock-meta-item">
+                        <span class="stock-meta-label">成交量</span>
+                        <span class="stock-meta-value">37.09 万手</span>
+                    </div>
+                    <div class="stock-meta-item">
+                        <span class="stock-meta-label">成交额</span>
+                        <span class="stock-meta-value">2.06 亿元</span>
+                    </div>
+                    <div class="stock-meta-item">
+                        <span class="stock-meta-label">更新时间</span>
+                        <span class="stock-meta-value">2026-07-15 15:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="finance">
+        <div class="section-header">
+            <span class="section-label">Financial Highlights</span>
+            <h2 class="section-title">2025 年度财务亮点</h2>
+            <p class="section-desc">受益于AI算力需求的爆发式增长，公司业绩实现跨越式提升。</p>
+        </div>
+        <div class="fin-grid">
+            <div class="fin-card">
+                <div class="fin-card-header">
+                    <span class="fin-card-title">营业收入</span>
+                    <div class="fin-card-icon">💰</div>
+                </div>
+                <div class="fin-card-value">248.42 亿元</div>
+                <div class="fin-card-change positive">▲ +187.29% 同比增长</div>
+                <div class="fin-card-note">2025年度全年营收</div>
+            </div>
+            <div class="fin-card">
+                <div class="fin-card-header">
+                    <span class="fin-card-title">归母净利润</span>
+                    <div class="fin-card-icon">📈</div>
+                </div>
+                <div class="fin-card-value">95.32 亿元</div>
+                <div class="fin-card-change positive">▲ +235.89% 同比增长</div>
+                <div class="fin-card-note">净利润增速超营收增速</div>
+            </div>
+            <div class="fin-card">
+                <div class="fin-card-header">
+                    <span class="fin-card-title">研发投入</span>
+                    <div class="fin-card-icon">🔬</div>
+                </div>
+                <div class="fin-card-value">7.02 亿元</div>
+                <div class="fin-card-change">占营收 2.83%</div>
+                <div class="fin-card-note">持续加大技术创新投入</div>
+            </div>
+            <div class="fin-card">
+                <div class="fin-card-header">
+                    <span class="fin-card-title">资产总额</span>
+                    <div class="fin-card-icon">🏛</div>
+                </div>
+                <div class="fin-card-value">258.81 亿元</div>
+                <div class="fin-card-change positive">▲ +110.99% 同比增长</div>
+                <div class="fin-card-note">资产规模持续扩张</div>
+            </div>
+            <div class="fin-card">
+                <div class="fin-card-header">
+                    <span class="fin-card-title">总股本</span>
+                    <div class="fin-card-icon">📋</div>
+                </div>
+                <div class="fin-card-value">9.94 亿股</div>
+                <div class="fin-card-change">流通股 8.85 亿股</div>
+                <div class="fin-card-note">深交所创业板上市</div>
+            </div>
+            <div class="fin-card">
+                <div class="fin-card-header">
+                    <span class="fin-card-title">负债率</span>
+                    <div class="fin-card-icon">⚖</div>
+                </div>
+                <div class="fin-card-value">30.20%</div>
+                <div class="fin-card-change positive">财务结构稳健</div>
+                <div class="fin-card-note">资产负债率保持在健康水平</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="business" style="background: var(--bg-secondary);">
+        <div class="section-header">
+            <span class="section-label">Business Overview</span>
+            <h2 class="section-title">核心业务布局</h2>
+            <p class="section-desc">聚焦高速光互联领域，服务全球顶级客户。</p>
+        </div>
+        <div class="business-grid">
+            <div class="business-card">
+                <h3><span class="icon">🚀</span>高速光模块</h3>
+                <p>公司核心产品包括400G、800G、1.6T及更高速率的光互联产品，广泛应用于人工智能算力集群、云数据中心和电信网络升级等领域。2025年高速率光模块产品销售占比持续提升。</p>
+                <div class="business-tags">
+                    <span class="business-tag">400G</span>
+                    <span class="business-tag">800G</span>
+                    <span class="business-tag">1.6T</span>
+                    <span class="business-tag">LPO</span>
+                </div>
+            </div>
+            <div class="business-card">
+                <h3><span class="icon">🌐</span>全球客户网络</h3>
+                <p>深度服务全球大型云服务商及AI算力领军企业，提供定制化高速光互联解决方案。已与人工智能算力集群、云数据中心及电信网络等领域厂商建立良好合作关系。</p>
+                <div class="business-tags">
+                    <span class="business-tag">云服务商</span>
+                    <span class="business-tag">AI算力</span>
+                    <span class="business-tag">电信设备商</span>
+                </div>
+            </div>
+            <div class="business-card">
+                <h3><span class="icon">🏭</span>全球制造布局</h3>
+                <p>在中国成都与泰国构建双制造基地，销售网络覆盖北美、欧洲、东南亚等核心市场。泰国工厂二期于2025年初正式运行，产能持续释放。</p>
+                <div class="business-tags">
+                    <span class="business-tag">成都总部</span>
+                    <span class="business-tag">泰国基地</span>
+                    <span class="business-tag">全球交付</span>
+                </div>
+            </div>
+            <div class="business-card">
+                <h3><span class="icon">🔧</span>前沿技术研发</h3>
+                <p>构建了覆盖传统可插拔光模块、LPO/LRO、XPO、NPO及CPO等多种互联形态的技术体系，并推出搭载自研MEMS芯片的光路交换机(OCS)产品。</p>
+                <div class="business-tags">
+                    <span class="business-tag">硅光</span>
+                    <span class="business-tag">薄膜铌酸锂</span>
+                    <span class="business-tag">相干光</span>
+                    <span class="business-tag">CPO</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tech">
+        <div class="section-header">
+            <span class="section-label">Technology Edge</span>
+            <h2 class="section-title">技术与市场地位</h2>
+            <p class="section-desc">全球高速光互联解决方案的创新者和领导者。</p>
+        </div>
+        <div class="tech-showcase">
+            <div class="tech-list">
+                <div class="tech-item">
+                    <div class="tech-num">01</div>
+                    <div class="tech-info">
+                        <h4>全球首批 1.6T 量产</h4>
+                        <p>是全球首批量产并交付1.6T光模块产品的公司，率先发布多款面向AI数据中心算力互联的新产品。</p>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-num">02</div>
+                    <div class="tech-info">
+                        <h4>首个LPO规模量产厂商</h4>
+                        <p>全球首个推出并规模量产线性可插拔LPO光模块的厂商，功耗及延迟较传统方案显著降低。</p>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-num">03</div>
+                    <div class="tech-info">
+                        <h4>全技术平台覆盖</h4>
+                        <p>基于VCSEL/EML、SiPh及TFLN等多种技术平台，构建覆盖多种形态的完整解决方案。</p>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-num">04</div>
+                    <div class="tech-info">
+                        <h4>持续迭代创新</h4>
+                        <p>自2019年以来坚持每年推出行业领先的新一代光互联产品，持续引领行业迭代创新。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="tech-visual">
+                <div class="tech-metric">
+                    <div class="tech-metric-value">160</div>
+                    <div class="tech-metric-label">累计授权专利</div>
+                </div>
+                <div class="tech-metric">
+                    <div class="tech-metric-value">64</div>
+                    <div class="tech-metric-label">发明专利</div>
+                </div>
+                <div class="tech-metric">
+                    <div class="tech-metric-value">2026.3</div>
+                    <div class="tech-metric-label">发布12.8T XPO</div>
+                </div>
+                <div class="tech-metric">
+                    <div class="tech-metric-value">Top 3</div>
+                    <div class="tech-metric-label">全球光模块厂商</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="timeline" style="background: var(--bg-secondary);">
+        <div class="section-header" style="text-align: center;">
+            <span class="section-label">Milestones</span>
+            <h2 class="section-title">发展历程</h2>
+            <p class="section-desc">从创立到全球领先的光模块解决方案提供商。</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2008</div>
+                    <div class="timeline-text">成都新易盛通信技术有限公司成立，开启光模块研发之路。</div>
+                </div>
+                <div></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2016</div>
+                    <div class="timeline-text">公司在深圳证券交易所创业板成功上市，股票代码300502。</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2019</div>
+                    <div class="timeline-text">启动高速率产品战略，坚持每年推出行业领先的新一代光互联产品。</div>
+                </div>
+                <div></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2023</div>
+                    <div class="timeline-text">在OFC2023期间推出1.6T光模块产品，800G产品实现批量出货。</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2025</div>
+                    <div class="timeline-text">营收突破248亿元，同比增长187%；净利润95亿元，同比增长236%。泰国二期投产。</div>
+                </div>
+                <div></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2026</div>
+                    <div class="timeline-text">率先发布1.6T DR4、6.4T NPO、12.8T XPO等面向AI数据中心的新产品。</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>成都新易盛通信技术股份有限公司 | 股票代码：<a href="#">300502.SZ</a></p>
+        <p style="margin-top: 0.5rem; font-size: 0.75rem;">数据来源：新浪财经、东方财富、公司年报 | 仅供参考，不构成投资建议</p>
+        <p style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--text-muted);">© 2026 本页面由 AI 生成，仅供信息展示</p>
+    </footer>
+
+    <script>
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fin-card, .business-card, .tech-item, .timeline-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
